@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+  <div class="container my-4">
+    <div class="d-flex justify-between mb-4">
+      <div class="col-6 my-auto">
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptate saepe quas debitis excepturi quod, ratione quidem earum magnam veritatis. Tenetur, velit numquam in rem, officia sequi accusamus minus qui odit, facilis ad incidunt asperiores debitis dolores eius similique veritatis sed laboriosam. Repudiandae temporibus libero voluptas quia veritatis nemo exercitationem sapiente corrupti magni, distinctio voluptatem, sint mollitia sunt itaque perspiciatis quisquam provident corporis soluta recusandae reiciendis ipsam, fuga adipisci quam. Repudiandae illum architecto obcaecati distinctio at odio, quo nulla aspernatur mollitia, sunt quia maxime non quos in? Assumenda iste fugit quo debitis tempora tenetur molestiae ratione, deserunt officia aliquid error deleniti.</p>
+      </div>
+      <div class="col-6">
+        <img src="{% static 'header.png' %}" class="card-img object-fit-cover" alt="" />
+      </div>
+    </div>
+
+    <div class="row">
+      <!-- 4 Columns: Category Filter -->
+      <div class="col-md-4">
+        <h5>Filter by Category</h5>
+
+        <!-- All Option -->
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="category" value="" checked />
+          <label class="form-check-label">All</label>
+        </div>
+
+        <!-- Loop Categories -->
+        {% for cat in categories %}
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="category" id="cat{{ cat.id }}" value="{{ cat.id }}" />
+            <label class="form-check-label" for="cat{{ cat.id }}"><a href="{% url 'category_wise_post' cat.slug %}">{{ cat.name }}</a></label>
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- 8 Columns: Posts -->
+      <div class="col-md-8">
+        {{ posts|length }} result found<div class="row">
+          {% for post in posts %}
+            <div class="col-md-6 mb-4">
+              <div class="card">
+                <img src="{{ post.image.url }}" class="card-img-top object-fit-cover" style="height: 200px; width: 100%;" alt="{{ post.title }}" />
+
+                <div class="card-body">
+                  <h5 class="card-title"><a href="{% url 'details_post' post.id %}" class="text-decoration-none text-dark">{{ post.title }}</a></h5>
+                  <p class="text-muted">By {{ post.author.username }}</p>
+
+                  <small class="text-primary">
+                    {% for cat in post.category.all %}
+                      {{ cat.name }}
+                    {% empty %}
+                      No Category
+                    {% endfor %}
+                  </small>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
